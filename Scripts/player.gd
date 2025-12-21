@@ -3,7 +3,7 @@ extends CharacterBody3D
 # ---------- VARIABLES ---------- #
 
 @export_category("Player Properties")
-@export var move_speed : float = 6
+@export var move_speed : float = 7
 @export var jump_force : float = 5
 @export var follow_lerp_factor : float = 4
 @export var jump_limit : int = 2
