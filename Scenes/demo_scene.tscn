@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://po63m4srixl4"]
+[gd_scene load_steps=17 format=3 uid="uid://po63m4srixl4"]
 
 [ext_resource type="PackedScene" uid="uid://0t0qb3qjq6my" path="res://Scenes/PlatformRed.tscn" id="2_4lh3q"]
 [ext_resource type="PackedScene" uid="uid://cf0w0skqs3k64" path="res://Scenes/player.tscn" id="2_21dfl"]
@@ -55,6 +55,9 @@ font_names = PackedStringArray("Star Choco")
 font = SubResource("SystemFont_656xb")
 font_size = 50
 font_color = Color(0.996094, 0.691406, 0.261719, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2bhvw"]
+font_size = 26
 
 [node name="DemoScene" type="Node3D"]
 
@@ -206,4 +209,18 @@ theme_override_font_sizes/font_size = 48
 text = "X 3"
 label_settings = SubResource("LabelSettings_igq7x")
 
+[node name="TimerLabel" type="Label" parent="UserInterface/GameUI"]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 30.0
+offset_right = 1121.0
+offset_bottom = 83.0
+text = "0:00"
+label_settings = SubResource("LabelSettings_2bhvw")
+horizontal_alignment = 2
+
+[node name="Timer" type="Timer" parent="UserInterface/GameUI"]
+autostart = true
+
 [connection signal="body_entered" from="DeadZone" to="DeadZone" method="_on_body_entered"]
+[connection signal="timeout" from="UserInterface/GameUI/Timer" to="UserInterface/GameUI" method="_on_timer_timeout"]
