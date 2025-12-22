@@ -1,11 +1,10 @@
 extends Node3D
-
+@export var deadzone_path: NodePath
+@onready var deadzone = get_node(deadzone_path)
 # ---------- VARIABLES ---------- #
-
 var score = 0
 
 # ---------- FUNCTIONS ---------- #
-
 func _process(_delta):
 	show_mouse_cursor()
 
@@ -16,3 +15,4 @@ func show_mouse_cursor():
 
 func add_score():
 	score += 1
+	

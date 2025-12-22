@@ -163,6 +163,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.3193, 15.9415, 35.8993)
 
 [node name="GameManager" type="Node3D" parent="."]
 script = ExtResource("6_8fvkd")
+deadzone_path = NodePath("../DeadZone")
 
 [node name="DeadZone" type="Area3D" parent="."]
 script = ExtResource("4_8ry15")

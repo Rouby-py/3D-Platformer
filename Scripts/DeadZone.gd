@@ -10,6 +10,8 @@ extends Area3D
 func _on_body_entered(body):
 	# Checks if player is colliding with the dead zone & reset player position if true
 	if body.is_in_group("Player"):
-		player.global_position = spawn_position.global_position
-		ui_node.reset_timer()
+		reset_game()
 		
+func reset_game():
+	player.global_position = spawn_position.global_position
+	ui_node.reset_timer()

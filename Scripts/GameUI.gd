@@ -3,11 +3,14 @@ extends Node
 
 @onready var coinsLabel = $CoinsLabel
 @onready var timerLabel = $TimerLabel
-
+@onready var deadzone = get_node("../../DeadZone")
 # ---------- FUNCTIONS ---------- #
 
 func _process(_delta):
 	coinsLabel.text = "x %d" % GameManager.score # Set the coin label text to the score variable
+	if GameManager.score == 12: # change to number of coins required to win 
+		GameManager.score = 0
+		deadzone.reset_game()
 
 
 func _ready():
