@@ -108,6 +108,16 @@ transform = Transform3D(3.90286, 0, 0, 0, 0.864, 0, 0, 0, 3.90286, 38.0068, 11.8
 [node name="PlatformBlue6" parent="Platforms" instance=ExtResource("3_mj5wy")]
 transform = Transform3D(3.90286, 0, 0, 0, 0.864, 0, 0, 0, 3.90286, 38.0068, 11.8176, 17.0146)
 
+[node name="PlatformRed8" parent="Platforms" instance=ExtResource("2_4lh3q")]
+transform = Transform3D(5.30374, 0, 0, 0, 0.530374, 0, 0, 0, 5.30712, 60, 16, 50)
+
+[node name="PlatformBlue7" parent="Platforms" instance=ExtResource("3_mj5wy")]
+transform = Transform3D(3.90286, 0, 0, 0, 0.864, 0, 0, 0, 3.90286, 50, 18, 55)
+
+[node name="PlatformRed9" parent="Platforms" instance=ExtResource("2_4lh3q")]
+transform = Transform3D(5.30374, 0, 0, 0, 0.530374, 0, 0, 0, 5.30712, 40, 20, 60)
+
+
 [node name="Environment" type="Node3D" parent="."]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
@@ -163,6 +173,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.9485, 15.7901, 35.1702)
 
 [node name="Coin14" parent="Coins" instance=ExtResource("5_4fiv6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.3193, 15.9415, 35.8993)
+
+[node name="Coin15" parent="Coins" instance=ExtResource("5_4fiv6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 17.5, 50)
+
+[node name="Coin16" parent="Coins" instance=ExtResource("5_4fiv6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 19.5, 55)
+
+[node name="Coin17" parent="Coins" instance=ExtResource("5_4fiv6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 21.5, 60)
+
 
 [node name="GameManager" type="Node3D" parent="."]
 script = ExtResource("6_8fvkd")
@@ -239,6 +259,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7113667, 5.36621, -19.05914
 
 [node name="Spike3" parent="." instance=ExtResource("8_spike")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.397501, 8.397641, -20.485512)
+
+[node name="Spike4" parent="." instance=ExtResource("8_spike")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 18, 55)
+
+[node name="Spike5" parent="." instance=ExtResource("8_spike")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 16, 50)
+
+[node name="Spike6" parent="." instance=ExtResource("8_spike")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 20, 60)
+
 
 [connection signal="body_entered" from="DeadZone" to="DeadZone" method="_on_body_entered"]
 [connection signal="timeout" from="UserInterface/GameUI/Timer" to="UserInterface/GameUI" method="_on_timer_timeout"]
