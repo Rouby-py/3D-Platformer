@@ -3,6 +3,7 @@ extends Node3D
 @onready var deadzone = get_node(deadzone_path)
 # ---------- VARIABLES ---------- #
 var score = 0
+var time_taken = 0.0
 
 # ---------- FUNCTIONS ---------- #
 func _process(_delta):

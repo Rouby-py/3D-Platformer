@@ -9,8 +9,8 @@ extends Node
 func _process(_delta):
 	coinsLabel.text = "x %d" % GameManager.score # Set the coin label text to the score variable
 	if GameManager.score == 12: # change to number of coins required to win 
-		GameManager.score = 0
-		deadzone.reset_game()
+		GameManager.time_taken = seconds_passed
+		get_tree().change_scene_to_file("res://Scenes/EndMenu.tscn")
 
 
 func _ready():
