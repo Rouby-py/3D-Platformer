@@ -1,7 +1,49 @@
-<p align="center">
-  <img width="350" alt="Group 23" src="https://github.com/SilverDemons-PK/3D-Platformer-Kit/assets/92097566/630fc077-3997-4fc2-b25f-03419cf02dae">
-</p>
+# 3D Platformer Game
 
-<h1 align="center">3D PLATFORMER STARTER KIT</h1> <p align="center">A simple yet powerful starter template to kickstart your 3D platformer projects in Godot. This kit gives you a solid foundation to build upon—with responsive controls, juicy animations, and basic game logic to save you from reinventing the wheel (again).</p>
+A simple yet engaging 3D platformer game built with **Godot Engine 4**. Navigate through a floating level, collect all coins, avoid deadly spikes, and reach the goal!
 
-<br> <br> <h2 align="center">FEATURES</h2> <ul align="center"> <li>✅ 3D Platformer Character Controller</li> <li>✅ Smooth Idle, Run, Jump, and Jump-Flip Animations</li> <li>✅ Built-in Game Juice (Camera Tilt, SFX Slots, and More)</li> <li>✅ Basic Score System Included</li> <li>✅ Modular Scene Structure & Clean Hierarchy</li> </ul> <br> <br> <h2 align="center">HOW TO USE</h2> <p align="center">Tested and working in Godot 4.1 and above</p> <ul> <li>Download or Clone this repo.</li> <li>Open the project in Godot and hit Play — everything should just work™️.</li> <li>The main scene is located at <code>scenes/demo_scene.tscn</code> — drop your own level geometry, customize UI, and tweak settings freely.</li> <li>Controller logic is inside <code>Player.gd</code>. It’s heavily commented so you won’t get lost in the sauce.</li> </ul> <br> <br> <h2 align="center">USEFUL LINKS</h2> <ul> <li><a href="https://docs.godotengine.org/en/stable/index.html" target="_blank">Godot Documentation</a></li> <li><a href="https://kidscancode.org/godot_recipes/3.x/" target="_blank">Godot Recipes by KidsCanCode</a></li> <li><a href="https://www.youtube.com/watch?v=1qA0nb4l7ns" target="_blank">Adding Game Juice to Your Games (Video)</a></li> </ul> <br> <br> <h2 align="center">CREDITS & NOTES</h2> <p>This kit was built with some good ol’ trial and error, tutorials. If you spot a bug or want to add features — PRs are welcome!</p> <br> <br> <h2 align="center">LICENSE</h2> <p>CC0 — No credit required, but always appreciated. Don’t try to rebrand and sell it though, that's just lame.</p>
+## 🎮 Features
+
+*   **Classic Platforming**: Jump across moving and static platforms.
+*   **Collectibles**: Gather all 17 coins scattered across the level.
+*   **Hazards**: Watch out for red spikes! Touching them will reset you to the last checkpoint.
+*   **Dynamic Win System**: The game automatically detects the number of coins in the level.
+*   **UI & Menus**:
+    *   Start Menu
+    *   Pause Menu (Press `ESC`)
+    *   End Screen with Score and Time stats.
+*   **Visuals**: Smooth camera controls and simple 3D aesthetics.
+
+## 🕹️ Controls
+
+| Action | Key |
+| :--- | :--- |
+| **Move** | `W`, `A`, `S`, `D` or Arrow Keys |
+| **Jump** | `Space` |
+| **Pause** | `ESC` |
+| **Camera** | Mouse Movement |
+
+## 🛠️ Built With
+
+*   [Godot Engine 4.x](https://godotengine.org/) - The game engine used.
+*   GDScript - The scripting language.
+
+## 🚀 How to Run
+
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/Rouby-py/3D-Platformer.git
+    ```
+2.  **Open in Godot**:
+    *   Launch Godot Engine 4.
+    *   Click "Import" and select the `project.godot` file in the cloned folder.
+3.  **Play**:
+    *   Press the "Play (F5)" button in the editor to start the game.
+
+## 🤝 Contributing
+
+Feel free to fork the project and submit pull requests! Suggestions for new levels or mechanics are welcome.
+
+## 📄 License
+
+This project is open source.
