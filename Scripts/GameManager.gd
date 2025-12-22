@@ -16,4 +16,10 @@ func show_mouse_cursor():
 
 func add_score():
 	score += 1
-	
+
+func respawn_player():
+	if current_checkpoint and player:
+		player.global_position = current_checkpoint.global_position
+
+var current_checkpoint : Node3D
+var player : Node3D
