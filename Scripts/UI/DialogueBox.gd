@@ -21,8 +21,18 @@ var typing := false
 var type_tween: Tween
 var closed_frame := -10
 
+var last_visible_chars := 0
+
 func _ready():
 	panel.visible = false
+
+func _process(_delta):
+	# Soft "voice" blip every couple of letters while typing
+	if typing:
+		var shown := text_label.visible_characters
+		if shown != last_visible_chars and shown % 3 == 0:
+			AudioManager.play("blip", randf_range(0.9, 1.15), -6.0)
+		last_visible_chars = shown
 
 func start(speaker: String, new_lines: PackedStringArray):
 	if not can_start() or new_lines.is_empty():

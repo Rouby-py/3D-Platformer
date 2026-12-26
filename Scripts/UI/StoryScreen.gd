@@ -6,6 +6,7 @@ extends Control
 @export var title := "Skyfall Courier"
 @export_multiline var pages: PackedStringArray = []
 @export_file("*.tscn") var next_scene := ""   # empty = start the first level
+@export var music_track := "menu"
 
 const CHARS_PER_SECOND := 40.0
 
@@ -23,6 +24,7 @@ var time := 0.0
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	AudioManager.play_music(music_track)
 	title_label.text = title
 	fade.modulate.a = 1.0
 	create_tween().tween_property(fade, "modulate:a", 0.0, 0.8)
@@ -86,4 +88,4 @@ func go_next():
 	if next_scene == "":
 		GameManager.load_level(0)
 	else:
-		get_tree().change_scene_to_file(next_scene)
+		GameManager.change_scene(next_scene)

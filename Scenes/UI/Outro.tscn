@@ -22,6 +22,7 @@ script = ExtResource("1_story")
 title = "The Beacon Shines Again"
 pages = PackedStringArray("With the final coins delivered, the Great Beacon roars back to life.", "Its light spreads over Green Isles, Rust Works and Storm Peak, and the islands rise above the clouds once more.", "The storm fades away. The Rust Mites scuttle back into their holes. Somewhere below, Mayor Moss is already planning a party.", "Delivery complete. Thank you for playing, Courier!")
 next_scene = "res://Scenes/EndMenu.tscn"
+music_track = "ending"
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1

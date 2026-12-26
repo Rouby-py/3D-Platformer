@@ -31,7 +31,7 @@ func _on_body_entered(body):
 		return
 	GameManager.set_checkpoint(spawn_point)
 	burst.restart()
-	AudioManager.coin_sfx.play()
+	AudioManager.play("checkpoint")
 	_show_popup()
 
 func _on_checkpoint_changed(checkpoint: Node3D):

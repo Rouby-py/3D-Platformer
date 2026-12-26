@@ -23,6 +23,7 @@ func _on_detector_body_entered(body):
 	if triggered or not body.is_in_group("Player"):
 		return
 	triggered = true
+	AudioManager.play("crack", randf_range(0.9, 1.1), -4.0)
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	# Warning shake (visual only, the collider stays still)
 	var steps := 6

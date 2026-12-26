@@ -93,6 +93,7 @@ font_size = 26
 [node name="Level2" type="Node3D"]
 script = ExtResource("1_level")
 level_name = "Rust Works"
+music_track = "rust_works"
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)

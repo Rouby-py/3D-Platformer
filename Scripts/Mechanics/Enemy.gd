@@ -50,8 +50,9 @@ func _stomp(player):
 	shape.set_deferred("disabled", true)
 	player.bounce(stomp_bounce)
 	burst.restart()
-	AudioManager.jump_sfx.pitch_scale = 1.5
-	AudioManager.jump_sfx.play()
+	AudioManager.play("stomp", randf_range(0.95, 1.1))
+	if player.has_method("shake_camera"):
+		player.shake_camera(0.12, 0.12)
 	var tween := create_tween()
 	tween.tween_property(model, "scale", Vector3(1.5, 0.15, 1.5), 0.1)
 	tween.tween_interval(0.4)
