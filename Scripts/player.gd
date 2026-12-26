@@ -29,8 +29,8 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity") * 2
 # ---------- FUNCTIONS ---------- #
 
 func _process(delta):
+	# Visuals only (animations, camera, model rotation). Movement is in _physics_process.
 	player_animations()
-	get_input(delta)
 	
 	# Smoothly follow player's position
 	spring_arm.position = lerp(spring_arm.position, position, delta * follow_lerp_factor)
@@ -42,9 +42,13 @@ func _process(delta):
 		if spring_arm.auto_rotate:
 			spring_arm.rotation.y = lerp_angle(spring_arm.rotation.y, look_direction.angle()-deg_to_rad(180), delta*0.4)
 			spring_arm.rotation.x = lerp_angle(spring_arm.rotation.x, deg_to_rad(0), delta*0.4)
+
+func _physics_process(delta):
+	# Movement runs on the physics tick so moving / falling platforms carry the player smoothly
+	get_input(delta)
 	
 	# Check if player is grounded or not
-	is_grounded = true if is_on_floor() else false
+	is_grounded = is_on_floor()
 	
 	# Handle Jumping
 	if is_grounded:
@@ -60,21 +64,29 @@ func _process(delta):
 	velocity.y -= gravity * delta
 
 func perform_jump():
-	AudioManager.jump_sfx.play()
 	AudioManager.jump_sfx.pitch_scale = 1.12
+	AudioManager.jump_sfx.play()
 	
 	jumpTween()
 	animation.play("Jump")
 	velocity.y = jump_force
 
 func perform_flip_jump():
-	AudioManager.jump_sfx.play()
+	can_double_jump = false # Use up the double jump immediately so it can't be spammed mid-flip
 	AudioManager.jump_sfx.pitch_scale = 0.8
+	AudioManager.jump_sfx.play()
 	animation.play("Flip", -1, 2)
 	velocity.y = jump_force
 	await animation.animation_finished
-	can_double_jump = false
-	animation.play("Jump", 0.5)
+	if not is_on_floor():
+		animation.play("Jump", 0.5)
+
+# Launch the player upwards (jump pads, stomping enemies). Refills the double jump.
+func bounce(force: float):
+	velocity.y = force
+	can_double_jump = true
+	jumpTween()
+	animation.play("Jump")
 
 func is_moving():
 	return abs(velocity.z) > 0 || abs(velocity.x) > 0

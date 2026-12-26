@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Mechanics/MovingPlatform.gd" id="1_mp"]
+[ext_resource type="Texture2D" uid="uid://cwubbv03p57em" path="res://Assets/Textures/PrototypeTextures/texture_01.png" id="2_tex"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mp"]
+albedo_color = Color(0.35, 0.85, 0.5, 1)
+albedo_texture = ExtResource("2_tex")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_mp"]
+material = SubResource("StandardMaterial3D_mp")
+size = Vector3(4, 0.5, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mp"]
+size = Vector3(4, 0.5, 4)
+
+[node name="MovingPlatform" type="AnimatableBody3D"]
+script = ExtResource("1_mp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_mp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_mp")

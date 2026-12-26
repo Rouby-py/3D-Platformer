@@ -1,25 +1,107 @@
-extends Node3D
-@export var deadzone_path: NodePath
-@onready var deadzone = get_node(deadzone_path)
+extends Node
+
+# Autoload (Project Settings > Autoload). Holds the state of the whole run
+# and handles moving between levels.
+
+signal checkpoint_changed(checkpoint: Node3D)
+
+# ---------- LEVELS ---------- #
+# To add a level: duplicate Scenes/Levels/Level1.tscn, change it, add its path here.
+const LEVELS := [
+	"res://Scenes/Levels/Level1.tscn",
+]
+const MAIN_MENU := "res://Scenes/StartMenu.tscn"
+const END_MENU := "res://Scenes/EndMenu.tscn"
+
 # ---------- VARIABLES ---------- #
-var score = 0
-var time_taken = 0.0
+# Whole run
+var score := 0          # coins collected across all levels
+var deaths := 0
+var time_taken := 0.0   # seconds, only counts while a level is being played
+
+# Current level
+var current_level := 0
+var level_name := ""
+var level_coins := 0
+var level_coins_total := 0
+var level_active := false
+
+var current_checkpoint: Node3D
+var player: CharacterBody3D
 
 # ---------- FUNCTIONS ---------- #
-func _process(_delta):
-	show_mouse_cursor()
+# Note: Esc (show cursor) is handled by the pause menu.
 
-# Making Cursor visible using "mouse_visible" key which is assigned in Project Settings > Input Map
-func show_mouse_cursor():
-	if Input.is_action_just_pressed("mouse_visible"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+func _process(delta):
+	# Autoload pauses with the tree, so the pause menu stops the clock too
+	if level_active:
+		time_taken += delta
 
+# ----- Run flow ----- #
+func reset_run():
+	score = 0
+	deaths = 0
+	time_taken = 0.0
+	current_level = 0
+
+func start_new_game():
+	reset_run()
+	load_level(0)
+
+func load_level(index: int):
+	level_active = false
+	current_level = index
+	get_tree().change_scene_to_file.call_deferred(LEVELS[index])
+
+func complete_level():
+	level_active = false
+	if current_level + 1 < LEVELS.size():
+		load_level(current_level + 1)
+	else:
+		get_tree().change_scene_to_file.call_deferred(END_MENU)
+
+func go_to_main_menu():
+	level_active = false
+	get_tree().paused = false
+	get_tree().change_scene_to_file.call_deferred(MAIN_MENU)
+
+func level_number() -> int:
+	return current_level + 1
+
+# Called by Level.gd when a level finishes loading
+func register_level(level: Node, level_player: CharacterBody3D, spawn: Node3D, coin_count: int, display_name: String):
+	# Keeps the index right even when a level is run directly from the editor (F6)
+	var index := LEVELS.find(level.scene_file_path)
+	if index != -1:
+		current_level = index
+	player = level_player
+	set_checkpoint(spawn)
+	level_name = display_name
+	level_coins = 0
+	level_coins_total = coin_count
+	level_active = true
+
+# ----- Coins ----- #
 func add_score():
 	score += 1
+	level_coins += 1
 
+func coins_remaining() -> int:
+	return max(level_coins_total - level_coins, 0)
+
+func all_coins_collected() -> bool:
+	return level_coins >= level_coins_total
+
+# ----- Checkpoints ----- #
+# Checkpoint.gd passes its SpawnPoint marker; checkpoints listen to the signal to light up / dim
+func set_checkpoint(checkpoint: Node3D):
+	current_checkpoint = checkpoint
+	checkpoint_changed.emit(checkpoint)
+
+# ----- Hazards ----- #
+# Shared by every hazard (dead zone, spikes, ...) so they all behave the same
 func respawn_player():
 	if current_checkpoint and player:
+		deaths += 1
 		player.global_position = current_checkpoint.global_position
-
-var current_checkpoint : Node3D
-var player : Node3D
+		player.velocity = Vector3.ZERO

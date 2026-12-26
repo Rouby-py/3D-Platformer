@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Mechanics/FallingPlatform.gd" id="1_fp"]
+[ext_resource type="Texture2D" uid="uid://0xwm5sk01ptj" path="res://Assets/Textures/PrototypeTextures/texture_13.png" id="2_tex"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fp"]
+albedo_color = Color(0.95, 0.55, 0.2, 1)
+albedo_texture = ExtResource("2_tex")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_fp"]
+material = SubResource("StandardMaterial3D_fp")
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fp"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_detect"]
+size = Vector3(2.8, 0.6, 2.8)
+
+[node name="FallingPlatform" type="AnimatableBody3D"]
+script = ExtResource("1_fp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_fp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_fp")
+
+[node name="Detector" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Detector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_detect")

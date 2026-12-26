@@ -7,6 +7,7 @@ func _ready():
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
 		toggle_pause()
+		get_viewport().set_input_as_handled()
 
 func toggle_pause():
 	get_tree().paused = !get_tree().paused
@@ -20,5 +21,4 @@ func _on_resume_pressed():
 	toggle_pause()
 
 func _on_quit_pressed():
-	toggle_pause() # Unpause before leaving
-	get_tree().change_scene_to_file("res://Scenes/StartMenu.tscn")
+	GameManager.go_to_main_menu()
