@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://po63m4srixl4"]
+[gd_scene load_steps=25 format=3 uid="uid://po63m4srixl4"]
 
 [ext_resource type="Script" uid="uid://b1ds05d6c268g" path="res://Scripts/Level.gd" id="1_r4p77"]
 [ext_resource type="PackedScene" uid="uid://0t0qb3qjq6my" path="res://Scenes/PlatformRed.tscn" id="2_4lh3q"]
@@ -12,10 +12,21 @@
 [ext_resource type="PackedScene" path="res://Scenes/PauseMenu.tscn" id="9_pause"]
 [ext_resource type="PackedScene" path="res://Scenes/Goal.tscn" id="10_goal"]
 [ext_resource type="PackedScene" path="res://Scenes/Mechanics/Checkpoint.tscn" id="11_cp"]
+[ext_resource type="PackedScene" path="res://Scenes/Mechanics/MovingPlatform.tscn" id="12_move"]
+[ext_resource type="PackedScene" path="res://Scenes/NPC.tscn" id="20_npc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
+sky_top_color = Color(0.25, 0.5, 0.9, 1)
+sky_horizon_color = Color(0.7, 0.85, 1, 1)
+ground_bottom_color = Color(0.35, 0.5, 0.75, 1)
+ground_horizon_color = Color(0.7, 0.85, 1, 1)
+
+[sub_resource type="Sky" id="Sky_day"]
+sky_material = SubResource("ProceduralSkyMaterial_day")
 
 [sub_resource type="Environment" id="Environment_g4ka7"]
-background_mode = 1
-background_color = Color(0.764706, 0.764706, 0.764706, 1)
+background_mode = 2
+sky = SubResource("Sky_day")
 ambient_light_source = 2
 ambient_light_color = Color(0.662745, 0.694118, 0.772549, 1)
 ambient_light_energy = 1.15
@@ -118,6 +129,21 @@ transform = Transform3D(3.90286, 0, 0, 0, 0.864, 0, 0, 0, 3.90286, 50, 18, 55)
 transform = Transform3D(5.30374, 0, 0, 0, 0.530374, 0, 0, 0, 5.30712, 40, 20, 60)
 
 
+[node name="MovingPlatform1" parent="Platforms" instance=ExtResource("12_move")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.63, -28)
+move_offset = Vector3(0, 0, -10)
+
+[node name="PlatformBlue8" parent="Platforms" instance=ExtResource("3_mj5wy")]
+transform = Transform3D(3.90286, 0, 0, 0, 0.864, 0, 0, 0, 3.90286, 0, 4.02, -44.3)
+
+[node name="Elevator" parent="Platforms" instance=ExtResource("12_move")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.94, 13.74, 35)
+move_offset = Vector3(0, 7, 0)
+travel_time = 3.5
+
+[node name="PlatformBlue9" parent="Platforms" instance=ExtResource("3_mj5wy")]
+transform = Transform3D(3.90286, 0, 0, 0, 0.864, 0, 0, 0, 3.90286, 36.64, 20.13, 35)
+
 [node name="Environment" type="Node3D" parent="."]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
@@ -126,6 +152,12 @@ environment = SubResource("Environment_g4ka7")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
 transform = Transform3D(-0.898603, 0.438763, 3.04536e-08, 0.146657, 0.300359, 0.942484, 0.413527, 0.846919, -0.334251, 9.04457, 6.63937, -28.4749)
 shadow_enabled = true
+
+[node name="NPC" parent="." instance=ExtResource("20_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.354, 1.2)
+npc_name = "Mayor Moss"
+lines = PackedStringArray("Pip! Thank the clouds you're here. I'm Mayor Moss of Green Isles.", "The storm scattered the Beacon's power coins all over our islands.", "Collect every coin, then touch the beacon flag at the far end. It only lights up once every coin is found!", "Some coins sit on hidden side islands. Ride the green moving platforms to reach them.", "If you fall, the glowing checkpoint poles will bring you back. Off you go, courier!")
+body_color = Color(0.35, 0.75, 0.4, 1)
 
 [node name="Extras" type="Node3D" parent="."]
 
@@ -179,6 +211,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 19.5, 55)
 
 [node name="Coin17" parent="Coins" instance=ExtResource("5_4fiv6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 21.5, 60)
+
+[node name="Coin18" parent="Coins" instance=ExtResource("5_4fiv6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.3, -44.3)
+
+[node name="Coin19" parent="Coins" instance=ExtResource("5_4fiv6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.64, 22.4, 35)
 
 
 [node name="DeadZone" type="Area3D" parent="."]

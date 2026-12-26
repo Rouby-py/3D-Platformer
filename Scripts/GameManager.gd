@@ -9,9 +9,13 @@ signal checkpoint_changed(checkpoint: Node3D)
 # To add a level: duplicate Scenes/Levels/Level1.tscn, change it, add its path here.
 const LEVELS := [
 	"res://Scenes/Levels/Level1.tscn",
+	"res://Scenes/Levels/Level2.tscn",
+	"res://Scenes/Levels/Level3.tscn",
 ]
 const MAIN_MENU := "res://Scenes/StartMenu.tscn"
 const END_MENU := "res://Scenes/EndMenu.tscn"
+const INTRO := "res://Scenes/UI/Intro.tscn"   # story before level 1
+const OUTRO := "res://Scenes/UI/Outro.tscn"   # story ending, then the results screen
 
 # ---------- VARIABLES ---------- #
 # Whole run
@@ -46,10 +50,12 @@ func reset_run():
 
 func start_new_game():
 	reset_run()
-	load_level(0)
+	Dialogue.close()
+	get_tree().change_scene_to_file.call_deferred(INTRO)
 
 func load_level(index: int):
 	level_active = false
+	Dialogue.close()
 	current_level = index
 	get_tree().change_scene_to_file.call_deferred(LEVELS[index])
 
@@ -58,11 +64,13 @@ func complete_level():
 	if current_level + 1 < LEVELS.size():
 		load_level(current_level + 1)
 	else:
-		get_tree().change_scene_to_file.call_deferred(END_MENU)
+		Dialogue.close()
+		get_tree().change_scene_to_file.call_deferred(OUTRO)
 
 func go_to_main_menu():
 	level_active = false
 	get_tree().paused = false
+	Dialogue.close()
 	get_tree().change_scene_to_file.call_deferred(MAIN_MENU)
 
 func level_number() -> int:

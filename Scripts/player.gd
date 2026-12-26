@@ -54,7 +54,8 @@ func _physics_process(delta):
 	if is_grounded:
 		can_double_jump = true
 	
-	if Input.is_action_just_pressed("jump"):
+	# No jumping while talking (the same key advances the dialogue)
+	if Input.is_action_just_pressed("jump") and not Dialogue.is_blocking():
 		if is_on_floor():
 			perform_jump()
 		elif can_double_jump:
@@ -101,6 +102,8 @@ func get_input(_delta):
 	var move_direction := Vector3.ZERO
 	move_direction.x = Input.get_axis("move_left", "move_right")
 	move_direction.z = Input.get_axis("move_forward", "move_back")
+	if Dialogue.is_blocking():
+		move_direction = Vector3.ZERO   # stand still while talking
 	
 	# Move The player Towards Spring Arm/Camera Rotation
 	move_direction = move_direction.rotated(Vector3.UP, spring_arm.rotation.y).normalized()
